@@ -7,7 +7,7 @@ categories: dotnet
 tags: [tutorial,jekyll]
 series: jekyll-tut
 toc:
-    title: Jekyll series: Part x
+    title: "Jekyll series: Part x"
     icon: eye-slash
 ---
 

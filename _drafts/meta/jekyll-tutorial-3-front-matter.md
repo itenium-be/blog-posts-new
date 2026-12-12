@@ -7,7 +7,7 @@ categories: ruby
 tags: [tutorial,jekyll]
 series: jekyll-tut
 toc:
-    title: Jekyll series: Part 2
+    title: "Jekyll series: Part 2"
     icon: eye-slash
 ---
 

@@ -18,7 +18,7 @@ interesting:
     url: 
 series: jekyll-tut
 toc:
-    title: Jekyll series: Part 1
+    title: "Jekyll series: Part 1"
     icon: eye-slash
 ---
 
