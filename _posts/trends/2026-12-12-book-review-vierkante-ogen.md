@@ -9,7 +9,7 @@ desc: >
 bigimg:
   url: vierkante-ogen-big.png
   origin: Midjourney
-  prompt: "sleek technical illustration depicting the intersection of human society and software engineering, showing diverse people connected through subtle code structures, clean lines, corporate blog style, deep teal and warm amber palette"
+  prompt: "sleek technical illustration depicting the intersection of human society and software engineering, showing diverse people connected through subtle code structures, clean lines, corporate blog style, deep teal and warm amber palette --ar 4:1"
 img:
   url: vierkante-ogen-sm.png
   origin: Midjourney
@@ -21,7 +21,7 @@ interesting:
     desc: "Publisher: De Geus (Singel Uitgeverijen)"
   - url: https://tweakers.net/plan/4864/felienne-hermans-op-de-dev-summit-over-ai-en-code-leer-het-omdat-het-leuk-is.html
     desc: "Tweakers Developers Summit 2026: Felienne Hermans on AI, code, and the structural themes of Vierkante Ogen"
-categories: meta
+categories: trends
 tags: [software-architecture, society, programming, inclusivity, ai, tech-culture]
 ---
 
@@ -44,6 +44,8 @@ A school database built around two parents breaks down when households are blend
 
 This happens in part because developers often assume every problem calls for a digital fix. Reaching for software first often turns a straightforward human or organisational issue into a rigid system, forcing people to work around rules and screens they never needed. In practice, many of the hardest software problems are self-inflicted: teams optimise for neat structures and treat messy real-world lives as edge cases, expecting people to adapt to the tool, rather than making the tool fit the person.
 
+<!--block1-->
+
 ## What Computer Science Leaves Out
 
 Computer science courses spend their time on algorithms, data structures, and frameworks, while philosophy of technology, sociology, and ethics stay on the margins. Hermans looks at what that training leaves out instead of blaming individual developers for bad intent. Many developers, including myself, enjoy clever puzzles and neat technical structure, and that puzzle mindset is part of why coding appeals to us. Hermans flags the risk when puzzle-solving becomes the main measure of success and social impact gets very little attention: a design can look tidy on paper while ignoring how it affects people who have to live with the result.
@@ -59,12 +61,12 @@ If developers cannot read, trace, and question what a model produces, they lose 
 
 If you want more in the same vein, these books look at similar issues from different angles:
 
-| Book | Why |
-| :--- | :--- |
-| *Invisible Women* by Caroline Criado Perez | Male data as the default skews medical trials and urban planning, backing up Hermans's point about unexamined defaults with examples outside software. |
-| *Recoding America* by Jennifer Pahlka | Shows how rigid specs and waterfall rules break down public-sector IT when they hit messy reality. |
+| Book                                          | Why |
+|:----------------------------------------------|:----|
+| *Invisible Women* by Caroline Criado Perez    | Male data as the default skews medical trials and urban planning, backing up Hermans's point about unexamined defaults with examples outside software. |
+| *Recoding America* by Jennifer Pahlka         | Shows how rigid specs and waterfall rules break down public-sector IT when they hit messy reality. |
 | *Weapons of Math Destruction* by Cathy O'Neil | Looks at high-stakes scoring models in hiring, policing, and credit, while Hermans brings a similar critique down to everyday forms and database fields. |
-| *The Tech Coup* by Marietje Schaake | Focuses on Silicon Valley's political power and top-down regulation, contrasting with Hermans's look inside developer culture and training. |
+| *The Tech Coup* by Marietje Schaake           | Focuses on Silicon Valley's political power and top-down regulation, contrasting with Hermans's look inside developer culture and training. |
 
 ## Verdict
 
