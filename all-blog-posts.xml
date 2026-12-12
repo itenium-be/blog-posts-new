@@ -1,5 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <blog-posts>  <post>
+    <title>Book review: Vierkante Ogen</title>
+    <author>Simon Verhoeven</author>
+    <subTitle>Hoe programmeurs onze wereld zien en vormen</subTitle>
+    <date>2026-12-12T00:00:00+00:00</date>
+    <print_date>2026-12-12T00:00:00+00:00</print_date>
+    <url>https://itenium.be/blog/trends/book-review-vierkante-ogen/</url>
+    <category>trends</category>
+    <tags>software-architecture,society,programming,inclusivity,ai,tech-culture</tags>
+    <desc>Felienne Hermans&apos; *Vierkante Ogen: Hoe programmeurs onze wereld zien en vormen* (De Geus, October 2026), read after more than fifteen years working in software.</desc>
+    <bigimg>
+      <url>https://itenium-be.github.io/blog-posts-new/assets/blog-images/vierkante-ogen-big.png</url>
+      <origin>Midjourney</origin>
+      <prompt>sleek technical illustration depicting the intersection of human society and software engineering, showing diverse people connected through subtle code structures, clean lines, corporate blog style, deep teal and warm amber palette --ar 4:1</prompt>
+    </bigimg>
+    <img>
+      <url>https://itenium-be.github.io/blog-posts-new/assets/blog-images/vierkante-ogen-sm.png</url>
+      <origin>Midjourney</origin>
+      <prompt>vector network connecting human silhouettes and database nodes, representing the societal impact of technical decisions, modern engineering theme</prompt>
+    </img>
+    <excerpt><![CDATA[<h2 class="hide-from-excerpt" id="introduction">Introduction</h2>
+
+<p>Having worked as a software engineer since 2010, I have often found myself questioning our industry’s habits, self-inflicted problems, and growing impact on people’s daily lives.
+While these concerns matter for both our profession and society more broadly, few colleagues want to get into those discussions.
+Felienne Hermans’ <em>Vierkante Ogen: Hoe programmeurs onze wereld zien en vormen</em> speaks directly to them.</p>
+
+<p>Hermans is a computer science professor, researcher, and creator of the Hedy programming language who enjoys coding and puzzle-solving.
+She pays less attention to dramatic tech headlines and more to everyday choices in data models, forms, and workflows, and asks how computer science education shapes how developers view real people.</p>]]></excerpt>
+      <block1><![CDATA[<h2 id="everyday-forms-and-data-models">Everyday Forms and Data Models</h2>
+
+<p>Scores of technology articles focus on headline risks like surveillance capitalism, rogue AI, or social media feeds. Hermans looks at routine software design where quiet exclusion happens every day.
+A school database built around two parents breaks down when households are blended, single-parent, queer, or in foster care. A GP visit reduced to a single dropdown label strips out context that matters to the patient, and treating speed or clean data structures as the main goal often crowds out flexibility, autonomy, or human contact.</p>
+
+<p>This happens in part because developers often assume every problem calls for a digital fix. Reaching for software first often turns a straightforward human or organisational issue into a rigid system, forcing people to work around rules and screens they never needed. In practice, many of the hardest software problems are self-inflicted: teams optimise for neat structures and treat messy real-world lives as edge cases, expecting people to adapt to the tool, rather than making the tool fit the person.</p>]]></block1>
+      <block2><![CDATA[<h2 id="what-computer-science-leaves-out">What Computer Science Leaves Out</h2>
+
+<p>Computer science courses spend their time on algorithms, data structures, and frameworks, while philosophy of technology, sociology, and ethics stay on the margins. Hermans looks at what that training leaves out instead of blaming individual developers for bad intent. Many developers, including myself, enjoy clever puzzles and neat technical structure, and that puzzle mindset is part of why coding appeals to us. Hermans flags the risk when puzzle-solving becomes the main measure of success and social impact gets very little attention: a design can look tidy on paper while ignoring how it affects people who have to live with the result.</p>
+
+<p>Her own work on Hedy, a multilingual programming language for learners including blind and visually impaired students, shows this friction in practice. She repeatedly tried to discuss making programming languages more inclusive and why that mattered. That drew sharp pushback online, showing how much developers can disagree on what counts as a real engineering problem.</p>
+
+<h2 id="ai-code-generation">AI Code Generation</h2>
+
+<p>Hermans is blunt about AI code generation: writing code with AI before learning fundamentals is like doing arithmetic with a calculator before grasping the underlying maths. The result can look plausible while hiding structural mistakes.
+If developers cannot read, trace, and question what a model produces, they lose both debugging judgement and the satisfaction of working something out themselves. Generating code quickly is not the same as understanding how it works. Given how much time goes into supporting applications versus building them, that hidden knowledge gap can turn into a serious problem. Maybe soon we will need to track knowledge debt alongside technical debt.</p>
+
+<h2 id="related-books">Related Books</h2>
+
+<p>If you want more in the same vein, these books look at similar issues from different angles:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Book</th>
+      <th style="text-align: left">Why</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><em>Invisible Women</em> by Caroline Criado Perez</td>
+      <td style="text-align: left">Male data as the default skews medical trials and urban planning, backing up Hermans’s point about unexamined defaults with examples outside software.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><em>Recoding America</em> by Jennifer Pahlka</td>
+      <td style="text-align: left">Shows how rigid specs and waterfall rules break down public-sector IT when they hit messy reality.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><em>Weapons of Math Destruction</em> by Cathy O’Neil</td>
+      <td style="text-align: left">Looks at high-stakes scoring models in hiring, policing, and credit, while Hermans brings a similar critique down to everyday forms and database fields.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><em>The Tech Coup</em> by Marietje Schaake</td>
+      <td style="text-align: left">Focuses on Silicon Valley’s political power and top-down regulation, contrasting with Hermans’s look inside developer culture and training.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="verdict">Verdict</h2>
+
+<p><em>Vierkante Ogen</em> is, in my opinion, a must read for everyone who’s had the same concerns as I initially outlined, and is certainly also interesting for people who aren’t software engineers. It treats coding with due consideration while asking developers to notice the world outside their editor and take responsibility for the assumptions they encode. For now, it is only published in Dutch.</p>
+
+<p><strong>Rating: 8.5/10</strong></p>
+
+<p><strong>Author:</strong> Felienne Hermans<br />
+<strong>Publisher:</strong> De Geus (Singel Uitgeverijen)<br />
+<strong>Publication date:</strong> October 2026<br />
+<strong>Language:</strong> Dutch<br />
+<strong>ISBN-13:</strong> 9789044553260</p>]]></block2>
+    <block3><![CDATA[
+<h1>Extras</h1>
+<p><b>Other interesting reads</b></p>
+<ul>
+        <li><a href="https://www.felienne.nl/vierkante-ogen">Official Book Page: Vierkante Ogen by Felienne Hermans</a></li>
+        <li><a href="https://www.singeluitgeverijen.nl/de-geus/boek/vierkante-ogen/">Publisher: De Geus (Singel Uitgeverijen)</a></li>
+        <li><a href="https://tweakers.net/plan/4864/felienne-hermans-op-de-dev-summit-over-ai-en-code-leer-het-omdat-het-leuk-is.html">Tweakers Developers Summit 2026: Felienne Hermans on AI, code, and the structural themes of Vierkante Ogen</a></li>
+</ul>]]></block3>
+  </post>
+  <post>
     <title>Vite+: Simplifying the Web Development Toolchain</title>
     <author>Simon Verhoeven</author>
     <subTitle>Replacing configuration sprawl with a single, Rust-powered interface</subTitle>
