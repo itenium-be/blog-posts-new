@@ -6,3 +6,4 @@ desktop.ini
 .jekyll-cache/
 .claude/settings.local.json
 assets/midjourney-raw/
+.claude/skills/write-blog-post-like-wouter/
