@@ -28,10 +28,12 @@ package-versions:
 toc:
   title: Db Auditing
   icon: dot-circle-o
-last_modified_at: 2026-03-15
+last_modified_at: 2026-12-12
 updates:
   - date: 2026-03-15
     desc: "Added section with SaveChangesInterceptor for better separation of concerns"
+  - date: 2026-12-12
+    desc: "Added Option 5: Temporal Tables"
 socials:
   linkedin: "https://www.linkedin.com/posts/itenium_itenium-keeponlearning-itdevelopment-activity-7256620837301104641-nAEq"
   facebook: "https://www.facebook.com/share/p/1Ditb9saSa/"
@@ -497,12 +499,80 @@ It also allows you to implement this in different ways.
 
 
 
+## Option 5: Temporal Tables
+
+Let SQL Server do all the work! A system-versioned temporal table keeps
+a full copy of every previous version of a row in a separate history table.
+
+```c#
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+  modelBuilder.Entity<Product>()
+    .ToTable("Products", t => t.IsTemporal(tt =>
+    {
+      tt.HasPeriodStart("ValidFrom");
+      tt.HasPeriodEnd("ValidTo");
+      tt.UseHistoryTable("ProductsHistory");
+    }));
+}
+```
+
+The migration adds the two period columns, EF maps them as shadow properties
+and creates the history table.
+
+Not using EF migrations? For an existing table:
+
+```sql
+ALTER TABLE dbo.Products ADD
+  ValidFrom DATETIME2 GENERATED ALWAYS AS ROW START HIDDEN NOT NULL DEFAULT SYSUTCDATETIME(),
+  ValidTo DATETIME2 GENERATED ALWAYS AS ROW END HIDDEN NOT NULL DEFAULT CONVERT(DATETIME2, '9999-12-31 23:59:59.9999999'),
+  PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo);
+
+ALTER TABLE dbo.Products
+  SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.ProductsHistory, DATA_CONSISTENCY_CHECK = ON));
+```
+
+### Querying the History
+
+EF has LINQ operators for it: `TemporalAll`, `TemporalAsOf`,
+`TemporalFromTo`, `TemporalBetween` and `TemporalContainedIn`.
+
+```c#
+var productsOnNewYear = await db.Products
+  .TemporalAsOf(new DateTime(2026, 1, 1))
+  .ToListAsync();
+
+var history = await db.Products
+  .TemporalAll()
+  .Where(p => p.Id == productId)
+  .OrderBy(p => EF.Property<DateTime>(p, "ValidFrom"))
+  .Select(p => new
+  {
+    p.Name,
+    From = EF.Property<DateTime>(p, "ValidFrom"),
+    To = EF.Property<DateTime>(p, "ValidTo"),
+  })
+  .ToListAsync();
+```
+
+### Pros vs Cons
+
+✅ All changes to the table are captured, not just those done by the application  
+✅ No triggers or audit code to write and maintain  
+✅ Query the state of your data at any point in time with LINQ  
+⚠️ Only tracks what and when, not who: combine with Option 1 or 2 for that  
+⚠️ The history table keeps growing: look into `HISTORY_RETENTION_PERIOD`  
+⚠️ Period columns are UTC: pass UTC times to `TemporalAsOf` and friends  
+
+
+
 ## Conclusion
 
 It depends? 🤷
 
 - Do you care who has changed what in your tables directly/manually or using other applications?
 - Do you care what exactly has changed over time and by whom?
+- Do you want to query your data as it was at a point in time?
 
 Of course, if you trust no one, you could also implement a combination of triggers and EF to
 really track everything 😀
