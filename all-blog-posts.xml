@@ -9542,8 +9542,8 @@ At that point you can also kill the old user.</p>
     <author>Wouter Van Schandevijl</author>
     <subTitle>Keep track of what&apos;s happening</subTitle>
     <date>2024-10-26T00:00:00+00:00</date>
-    <print_date>2026-03-15T00:00:00+00:00</print_date>
-    <last_modified_at>2026-03-15T00:00:00+00:00</last_modified_at>
+    <print_date>2026-12-12T00:00:00+00:00</print_date>
+    <last_modified_at>2026-12-12T00:00:00+00:00</last_modified_at>
     <url>https://itenium.be/blog/dotnet/db-audit-ef/</url>
     <category>dotnet</category>
     <tags>tutorial,sql</tags>
@@ -9981,6 +9981,68 @@ It also allows you to implement this in different ways.</p>
 ✅ Captures the actual user that made the request<br />
 ⚠️ Changes done directly in the database are not tracked</p>
 
+<h2 id="option-5-temporal-tables">Option 5: Temporal Tables</h2>
+
+<p>Let SQL Server do all the work! A system-versioned temporal table keeps
+a full copy of every previous version of a row in a separate history table.</p>
+
+<pre><code class="language-c#">protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+  modelBuilder.Entity&lt;Product&gt;()
+    .ToTable("Products", t =&gt; t.IsTemporal(tt =&gt;
+    {
+      tt.HasPeriodStart("ValidFrom");
+      tt.HasPeriodEnd("ValidTo");
+      tt.UseHistoryTable("ProductsHistory");
+    }));
+}
+</code></pre>
+
+<p>The migration adds the two period columns, EF maps them as shadow properties
+and creates the history table.</p>
+
+<p>Not using EF migrations? For an existing table:</p>
+
+<pre><code class="language-sql">ALTER TABLE dbo.Products ADD
+  ValidFrom DATETIME2 GENERATED ALWAYS AS ROW START HIDDEN NOT NULL DEFAULT SYSUTCDATETIME(),
+  ValidTo DATETIME2 GENERATED ALWAYS AS ROW END HIDDEN NOT NULL DEFAULT CONVERT(DATETIME2, '9999-12-31 23:59:59.9999999'),
+  PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo);
+
+ALTER TABLE dbo.Products
+  SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.ProductsHistory, DATA_CONSISTENCY_CHECK = ON));
+</code></pre>
+
+<h3 id="querying-the-history">Querying the History</h3>
+
+<p>EF has LINQ operators for it: <code>TemporalAll</code>, <code>TemporalAsOf</code>,
+<code>TemporalFromTo</code>, <code>TemporalBetween</code> and <code>TemporalContainedIn</code>.</p>
+
+<pre><code class="language-c#">var productsOnNewYear = await db.Products
+  .TemporalAsOf(new DateTime(2026, 1, 1))
+  .ToListAsync();
+
+var history = await db.Products
+  .TemporalAll()
+  .Where(p =&gt; p.Id == productId)
+  .OrderBy(p =&gt; EF.Property&lt;DateTime&gt;(p, "ValidFrom"))
+  .Select(p =&gt; new
+  {
+    p.Name,
+    From = EF.Property&lt;DateTime&gt;(p, "ValidFrom"),
+    To = EF.Property&lt;DateTime&gt;(p, "ValidTo"),
+  })
+  .ToListAsync();
+</code></pre>
+
+<h3 id="pros-vs-cons-4">Pros vs Cons</h3>
+
+<p>✅ All changes to the table are captured, not just those done by the application<br />
+✅ No triggers or audit code to write and maintain<br />
+✅ Query the state of your data at any point in time with LINQ<br />
+⚠️ Only tracks what and when, not who: combine with Option 1 or 2 for that<br />
+⚠️ The history table keeps growing: look into <code>HISTORY_RETENTION_PERIOD</code><br />
+⚠️ Period columns are UTC: pass UTC times to <code>TemporalAsOf</code> and friends</p>
+
 <h2 id="conclusion">Conclusion</h2>
 
 <p>It depends? 🤷</p>
@@ -9988,6 +10050,7 @@ It also allows you to implement this in different ways.</p>
 <ul>
   <li>Do you care who has changed what in your tables directly/manually or using other applications?</li>
   <li>Do you care what exactly has changed over time and by whom?</li>
+  <li>Do you want to query your data as it was at a point in time?</li>
 </ul>
 
 <p>Of course, if you trust no one, you could also implement a combination of triggers and EF to
@@ -10005,7 +10068,8 @@ really track everything 😀</p>]]></block2>
 </li>
 </ul><h1>Updates</h1>
 <ul><li>
-            15 March 2026: Added section with SaveChangesInterceptor for better separation of concerns</li></ul><h1>
+            15 March 2026: Added section with SaveChangesInterceptor for better separation of concerns</li><li>
+            12 December 2026: Added Option 5: Temporal Tables</li></ul><h1>
     Package Versions
     <i class="far fa-info-circle" style="color: cornflowerblue; font-size: 0.4em" title="Package versions used for this post and in the accompanying code on Github"></i>
 </h1><div>
