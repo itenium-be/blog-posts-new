@@ -21384,7 +21384,8 @@ console.log('Currently running', test.meta.file);
     <title>.NET Regex Tutorial</title>
     <author>Wouter Van Schandevijl</author>
     <date>2019-04-19T01:00:00+00:00</date>
-    <print_date>2019-04-19T01:00:00+00:00</print_date>
+    <print_date>2026-12-13T00:00:00+00:00</print_date>
+    <last_modified_at>2026-12-13T00:00:00+00:00</last_modified_at>
     <url>https://itenium.be/blog/dotnet/regex-in-dotnet/</url>
     <category>dotnet</category>
     <tags>cheat-sheet,regex</tags>
@@ -21407,23 +21408,30 @@ console.log('Currently running', test.meta.file);
 
 <pre><code class="language-c#">using System.Text.RegularExpressions;
 
-bool mach = Regex.IsMatch("input", @"\w+", RegexOptions.None);
+bool isMatch = Regex.IsMatch("input", @"\w+", RegexOptions.None);
 Match match = Regex.Match("input", @"\w+");
-IReadOnlyList&lt;Match&gt; matches = Regex.Matches("input", @"\w+");
+MatchCollection matches = Regex.Matches("input", @"\w+");
 string result = Regex.Replace("input", @"(\w+)", "$1");
 </code></pre>]]></excerpt>
-      <block1><![CDATA[<p>When executing the same regex many times, prefer the static methods on <code>Regex</code>
-over <code>new Regex()</code> as they keep an internal cache for performance.</p>
+      <block1><![CDATA[<p>The static methods cache the last 15 patterns (<code>Regex.CacheSize</code>).
+When executing the same regex many times, keep a <code>Regex</code> instance around,
+or better, use <a href="#generatedregex">GeneratedRegex</a>.</p>
 
 <p>Its methods may throw a <a href="https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regexmatchtimeoutexception?"><code>RegexMatchTimeoutException</code></a></p>]]></block1>
       <block2><![CDATA[<h2 id="creation">Creation</h2>
 
 <pre><code class="language-csharp">var regex = new Regex(@"\d+", RegexOptions.None);
 
-var commentedRegex = new Regex(@"
-    \d    # Any digit
-    [0-9] # With character class
-    ", RegexOptions.IgnorePatternWhitespace);
+var commentedRegex = new Regex("""
+  \d    # Any digit
+  [ ]   # Literal space
+  [0-9] # With character class
+  """, RegexOptions.IgnorePatternWhitespace);
+Assert.Matches(commentedRegex, "1 2");
+
+// Escape user input before using it in a pattern
+string pattern = Regex.Escape("1+1=2?");
+Assert.Equal(@"1\+1=2\?", pattern);
 </code></pre>
 
 <ul>
@@ -21432,6 +21440,8 @@ var commentedRegex = new Regex(@"
   <li><code>RegexOptions.ExplicitCapture</code>: Only explicitly named/numbered groups are captured. (Skip the <code>(?:…)</code>).</li>
   <li><code>RegexOptions.Multiline</code>: <code>^</code> and <code>$</code> match beginning and end of line.</li>
   <li><code>RegexOptions.Singleline</code>: <code>.</code> matches <code>\n</code>.</li>
+  <li><code>RegexOptions.NonBacktracking</code> (.NET 7): Matching in linear time, so no catastrophic backtracking. Doesn’t support all constructs, such as backreferences.</li>
+  <li><code>RegexOptions.RightToLeft</code>: Search from the end: <code>Regex.Match("1-22-333", @"\d+", RegexOptions.RightToLeft)</code> matches <code>333</code>.</li>
 </ul>
 
 <h2 id="tes-a-match">Tes A Match</h2>
@@ -21443,10 +21453,10 @@ Assert.Equal(5, groups.Count);
 
 Assert.Equal("1-22-333", groups.First().Value);
 
-Group one = match.Groups.Skip(1).First();
+Group one = match.Groups.OfType&lt;Group&gt;().Skip(1).First();
 Assert.Equal("1", one.Value);
 
-Group fours = match.Groups.Last();
+Group fours = match.Groups.OfType&lt;Group&gt;().Last();
 Assert.False(fours.Success);
 </code></pre>
 
@@ -21457,10 +21467,10 @@ IReadOnlyList&lt;Match&gt; matches = Regex.Matches("1-22, 1-2", pattern);
 
 Assert.Equal(2, matches.Count);
 
-Match first = matches.First();
+Match first = matches[0];
 Assert.Equal("1-22", first.Value);
 
-Match second = matches.Last();
+Match second = matches[^1]; // Like: matches.Last()
 Assert.Equal("1-2", second.Value);
 
 
@@ -21470,9 +21480,19 @@ Assert.Equal("one", one.Name);
 Assert.Equal("1", one.Value);
 </code></pre>
 
+<h2 id="split">Split</h2>
+
+<pre><code class="language-c#">string[] parts = Regex.Split("1, 22,333", @",\s*");
+Assert.Equal(["1", "22", "333"], parts);
+
+// Captured groups end up in the result
+Assert.Equal(["1", "-", "2"], Regex.Split("1-2", "(-)"));
+</code></pre>
+
 <h2 id="replace">Replace</h2>
 
-<h5 id="basic-usage">Basic Usage</h5>
+<h3 id="basic-usage">Basic Usage</h3>
+
 <pre><code class="language-c#">var regex = new Regex(@"(\d)-(\d+)");
 var result = regex.Replace("1-22", "$1+$2");
 Assert.Equal("1+22", result);
@@ -21481,7 +21501,8 @@ result = Regex.Replace("1", @"(?&lt;amount&gt;\d+)", "$$ ${amount}");
 Assert.Equal("$ 1", result);
 </code></pre>
 
-<h5 id="replace-with-function">Replace with Function</h5>
+<h3 id="replace-with-function">Replace with Function</h3>
+
 <pre><code class="language-c#">string input = "Hello World!";
 string pattern = @"Hello";
 
@@ -21489,13 +21510,87 @@ var result = Regex.Replace(input, pattern, (Match m) =&gt; $"&lt;b&gt;{m.Value}&
 Assert.Equal("&lt;b&gt;Hello&lt;/b&gt; World!", result);
 </code></pre>
 
-<h5 id="other-substitutions">Other Substitutions</h5>
+<h3 id="other-substitutions">Other Substitutions</h3>
+
 <ul>
   <li><code>$&amp;</code> : entire match</li>
   <li><code>$</code>` : before</li>
   <li><code>$'</code> : after</li>
   <li><code>$+</code> : last captured group</li>
   <li><code>$_</code> : entire input string</li>
+</ul>
+
+<h3 id="generatedregex">GeneratedRegex</h3>
+
+<p>Since .NET 7, a source generator writes the matching code at build time.
+The analyzer suggests it with <a href="https://learn.microsoft.com/en-us/dotnet/fundamentals/syslib-diagnostics/syslib1040-1049">SYSLIB1045</a>.</p>
+
+<pre><code class="language-csharp">public partial class RegexTests
+{
+  [GeneratedRegex(@"(\d+)-(\d+)")]
+  private static partial Regex DashedNumbers { get; }
+
+  [Fact]
+  public void Regex_GeneratedAtCompileTime()
+  {
+    Match match = DashedNumbers.Match("1-22");
+    Assert.Equal("22", match.Groups[2].Value);
+  }
+}
+</code></pre>
+
+<p>The partial property needs .NET 9 (C# 13).
+On .NET 7 and 8, use a method instead: <code>private static partial Regex DashedNumbers();</code></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Creation</th>
+      <th>Pattern parsed</th>
+      <th>Matching</th>
+      <th>Startup</th>
+      <th>Matching speed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>new Regex(pattern)</code></td>
+      <td>every construction</td>
+      <td>interpreted</td>
+      <td>fast</td>
+      <td>slow</td>
+    </tr>
+    <tr>
+      <td><code>Regex.Match(input, pat)</code></td>
+      <td>first call, cached</td>
+      <td>interpreted</td>
+      <td>fast</td>
+      <td>slow</td>
+    </tr>
+    <tr>
+      <td><code>RegexOptions.Compiled</code></td>
+      <td>every construction</td>
+      <td>IL emitted at runtime</td>
+      <td>slow</td>
+      <td>fast</td>
+    </tr>
+    <tr>
+      <td><code>[GeneratedRegex]</code></td>
+      <td>at build time</td>
+      <td>C# generated at build time</td>
+      <td>none</td>
+      <td>fast</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>With <code>[GeneratedRegex]</code>:</p>
+
+<ul>
+  <li>An invalid pattern is a build error instead of an <code>ArgumentException</code> at runtime.</li>
+  <li>F12 on <code>DashedNumbers</code> shows the generated C#, with comments explaining what each part of the pattern does.</li>
+  <li>It works with Native AOT and trimming. <code>RegexOptions.Compiled</code> falls back to the interpreter there.</li>
+  <li>The pattern must be a constant: build patterns from user input with <code>new Regex()</code>.</li>
 </ul>]]></block2>
     <block3><![CDATA[<h1>Also in this series</h1><ul>
             <li>Part 1: <a href="/blog/javascript/regex-in-javascript/">JavaScript RegExp Tutorial</a></li>
@@ -21506,7 +21601,9 @@ Assert.Equal("&lt;b&gt;Hello&lt;/b&gt; World!", result);
 <p><b>Other interesting reads</b></p>
 <ul>
         <li><a href="http://blog.stevenlevithan.com/archives/balancing-groups">Steven Levithan: Fun with .NET Regex Balancing Groups</a></li>
-</ul>]]></block3>
+</ul><h1>Updates</h1>
+<ul><li>
+            13 December 2026: Added GeneratedRegex, Escape, Split, NonBacktracking and RightToLeft</li></ul>]]></block3>
   </post>
   <post>
     <title>Vue.js Tutorial</title>
