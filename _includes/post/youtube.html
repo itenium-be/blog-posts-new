@@ -2,7 +2,7 @@
     <div class="iframewrapper">
         <iframe width="560" height="315" src="https://www.youtube.com/embed/{{ include.id }}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
 {% comment %}The WordPress import strips iframe tags but keeps their content, and its theme does not oEmbed URLs: this thumbnail link is what WordPress shows.{% endcomment %}
-<a href="https://www.youtube.com/watch?v={{ include.id }}"><img src="https://i.ytimg.com/vi/{{ include.id }}/hqdefault.jpg" alt="{{ include.desc | default: 'YouTube video' | escape }}" style="width:100%;aspect-ratio:16/9;object-fit:cover"></a>
+<a href="https://www.youtube.com/watch?v={{ include.id }}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{{ include.id }}/hqdefault.jpg" alt="{{ include.desc | default: 'YouTube video' | escape }}" style="width:100%;aspect-ratio:16/9;object-fit:cover"></a>
 </iframe>
     </div>
 
