@@ -9142,7 +9142,8 @@ but, of course, that doesn’t work.</p>
     <author>Wouter Van Schandevijl</author>
     <subTitle>Shorter &amp; Sweeter</subTitle>
     <date>2024-12-15T00:00:00+00:00</date>
-    <print_date>2024-12-15T00:00:00+00:00</print_date>
+    <print_date>2026-12-12T00:00:00+00:00</print_date>
+    <last_modified_at>2026-12-12T00:00:00+00:00</last_modified_at>
     <url>https://itenium.be/blog/javascript/angular-new-template-syntax/</url>
     <category>javascript</category>
     <tags>tutorial,angular</tags>
@@ -9243,13 +9244,13 @@ and is only needed when you are running into performance issues.</p>
 <pre><code class="language-html">@switch(randomNumber) {
   @case(1) {ONE}
   @case(2) {TWO}
-  &lt;!-- NG22: support for multiple cases with single block --&gt;
+  &lt;!-- NG21.1: support for multiple cases with single block --&gt;
   @case(3)
   @case(4) {THREE-FOUR}
   @default {OTHER}
 }
 
-&lt;!-- NG22: Compile-time error for unhandled values of union types --&gt;
+&lt;!-- NG21.2: Compile-time error for unhandled values of union types --&gt;
 @switch(status) {
   @case('A') {StatusA}
   @default never;
@@ -9274,7 +9275,81 @@ same could be achieved with an <code>ngIf</code>:</p>
 
 <pre><code class="language-html">@let randomNr = randomObs$ | async;
 Nr = {{ randomNr }}
-</code></pre>]]></block2>
+</code></pre>
+
+<h2 id="template-expressions">Template Expressions</h2>
+
+<p>Not just the blocks, the expressions inside the templates
+also keep getting closer to plain TypeScript.</p>
+
+<pre><code class="language-html">&lt;!-- NG19.2: template literals --&gt;
+{{ `hello ${name}` }}
+
+&lt;!-- NG21: regex literals --&gt;
+{{ /\d+/.test(code) }}
+
+
+&lt;!-- NG20.1: assignment operators --&gt;
+&lt;button (click)="count += 1; label ??= 'x'"&gt;+&lt;/button&gt;
+
+&lt;!-- NG22.3: increment/decrement (not in interpolations) --&gt;
+&lt;button (click)="count++"&gt;+&lt;/button&gt;
+
+
+&lt;!-- NG20: in --&gt;
+@if ('admin' in user.roles) { ... }
+
+&lt;!-- NG21.2: instanceof --&gt;
+@if (shape instanceof Circle) { ... }
+
+
+&lt;!-- NG21.1: spread --&gt;
+&lt;app-x [cfg]="{...defaults, size: 'lg'}" [ids]="[...ids, 0]" /&gt;
+{{ format(...args) }}
+
+&lt;!-- NG21.2: Arrow functions with expression body only --&gt;
+{{ items.filter(i =&gt; i.active).length }}
+</code></pre>
+
+<p>Angular 22: comments inside an element tag:</p>
+
+<pre><code class="language-html">&lt;div
+  // why this div exists
+  /* block comment */
+  class="box"
+&gt;&lt;/div&gt;
+</code></pre>
+
+<h3 id="tagged-template-literals">Tagged Template Literals</h3>
+
+<p>From Angular 20.</p>
+
+<pre><code class="language-ts">@Component({
+  template: `&lt;p&gt;{{ t`hello ${name}` }}&lt;/p&gt;`,
+})
+export class GreetingComponent {
+  private translations: Record&lt;string, string&gt; = {
+    'hello {}': 'hallo {}',
+  };
+
+  t(strings: TemplateStringsArray, ...values: string[]): string {
+    const key = strings.join('{}');
+    const translated = this.translations[key] ?? key;
+    return translated.replace('{}', values[0]);
+  }
+}
+</code></pre>
+
+<h3 id="other">Other</h3>
+
+<ul>
+  <li>NG20: exponentiation: <code>2</code></li>
+  <li>NG20: <code>void</code>: <code>(click)="void save()"</code></li>
+  <li>NG22: <code>?.</code> returns <code>undefined</code> instead of <code>null</code>; <code>ng update</code> wraps existing usages in <code>$safeNavigationMigration(...)</code></li>
+</ul>
+
+<p>See the <a href="https://angular.dev/guide/templates/expression-syntax">expression syntax docs</a>
+for what’s (still) not supported.</p>]]></block2>
     <block3><![CDATA[
 <h1>Extras</h1>
 <p><b>Stuff that came into being during the making of this post</b></p>
@@ -9286,7 +9361,9 @@ Nr = {{ randomNr }}
     <a href="https://github.com/itenium-be/Angular-Days">itenium-be/Angular-Days</a>:
         See src/app/new-template for side-by-side comparison</p>
 </li>
-</ul><h1>
+</ul><h1>Updates</h1>
+<ul><li>
+            12 December 2026: Added template expression syntax up to Angular 22</li></ul><h1>
     Package Versions
     <i class="far fa-info-circle" style="color: cornflowerblue; font-size: 0.4em" title="Package versions used for this post and in the accompanying code on Github"></i>
 </h1><div>
@@ -9295,7 +9372,7 @@ Nr = {{ randomNr }}
         <img src="https://img.shields.io/github/stars/angular/angular.svg?style=social&label=Star" style="vertical-align: middle" />
     </a>
     <a href="https://github.com/angular/angular">angular/angular</a>:
-        v19</p>
+        v22</p>
 
         </div>]]></block3>
   </post>
