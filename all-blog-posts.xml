@@ -32879,8 +32879,8 @@ $env:TEMP
     <title>PowerShell profiles</title>
     <author>Wouter Van Schandevijl</author>
     <date>2017-04-11T18:00:00+00:00</date>
-    <print_date>2018-09-03T23:04:05+00:00</print_date>
-    <last_modified_at>2018-09-03T23:04:05+00:00</last_modified_at>
+    <print_date>2026-12-12T00:00:00+00:00</print_date>
+    <last_modified_at>2026-12-12T00:00:00+00:00</last_modified_at>
     <url>https://itenium.be/blog/dev-setup/powershell-profiles/</url>
     <category>dev-setup</category>
     <tags>powershell,windows</tags>
@@ -32914,6 +32914,9 @@ $home\Documents\WindowsPowerShell\Microsoft.PowerShellISE_profile.ps1
 
 # Visual Studio Package Manager Console
 $home\Documents\WindowsPowerShell\NuGet_profile.ps1
+
+# Visual Studio Code
+$home\Documents\PowerShell\Microsoft.VSCode_profile.ps1
 </code></pre>
 
 <p>When <code>. $profile</code> doesn’t quite cut it.</p>
@@ -32931,10 +32934,24 @@ $home\Documents\WindowsPowerShell\NuGet_profile.ps1
 		}
 	}
 }
+</code></pre>
+
+<h2 id="reload-the-path">Reload the PATH</h2>
+
+<p>Installed something and it’s not in your <code>$env:PATH</code> yet?
+No need to open a new terminal:</p>
+
+<pre><code class="language-powershell">$env:PATH = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
+</code></pre>
+
+<p>And to check what’s in there:</p>
+
+<pre><code class="language-powershell">$env:PATH.Split(";") | Where-Object { $_ -like "*python*" }
 </code></pre>]]></block2>
     <block3><![CDATA[<h1>Updates</h1>
 <ul><li>
-            4 September 2018: Updated locations for PowerShell Core</li></ul>]]></block3>
+            4 September 2018: Updated locations for PowerShell Core</li><li>
+            12 December 2026: Added VSCode profile and reloading the PATH</li></ul>]]></block3>
   </post>
   <post>
     <title>Package Manager Console Entity Framework 6 Migrations profile</title>
