@@ -26,10 +26,14 @@ extras:
     desc: "See src/app/new-template for side-by-side comparison"
 package-versions:
   - package: angular
-    version: 19
+    version: 22
 toc:
   title: Template Syntax
   icon: icon-angular
+last_modified_at: 2026-12-12
+updates:
+  - date: 2026-12-12
+    desc: "Added template expression syntax up to Angular 22"
 socials:
   linkedin: "https://www.linkedin.com/posts/itenium_itenium-keeponlearning-itdevelopment-activity-7275827773707829248-edGh"
   facebook: "https://www.facebook.com/share/p/186FgZJHrW/"
@@ -132,13 +136,13 @@ Need to import `NgSwitch`, `NgSwitchCase` and `NgSwitchDefault` from `@angular/c
 @switch(randomNumber) {
   @case(1) {ONE}
   @case(2) {TWO}
-  <!-- NG22: support for multiple cases with single block -->
+  <!-- NG21.1: support for multiple cases with single block -->
   @case(3)
   @case(4) {THREE-FOUR}
   @default {OTHER}
 }
 
-<!-- NG22: Compile-time error for unhandled values of union types -->
+<!-- NG21.2: Compile-time error for unhandled values of union types -->
 @switch(status) {
   @case('A') {StatusA}
   @default never;
@@ -167,3 +171,79 @@ Don't forget the ending `;`!
 @let randomNr = randomObs$ | async;
 Nr = {% raw %}{{ randomNr }}{% endraw %}
 ```
+
+
+## Template Expressions
+
+Not just the blocks, the expressions inside the templates
+also keep getting closer to plain TypeScript.
+
+```html
+{% raw %}<!-- NG19.2: template literals -->
+{{ `hello ${name}` }}
+
+<!-- NG21: regex literals -->
+{{ /\d+/.test(code) }}
+
+
+<!-- NG20.1: assignment operators -->
+<button (click)="count += 1; label ??= 'x'">+</button>
+
+<!-- NG22.3: increment/decrement (not in interpolations) -->
+<button (click)="count++">+</button>
+
+
+<!-- NG20: in -->
+@if ('admin' in user.roles) { ... }
+
+<!-- NG21.2: instanceof -->
+@if (shape instanceof Circle) { ... }
+
+
+<!-- NG21.1: spread -->
+<app-x [cfg]="{...defaults, size: 'lg'}" [ids]="[...ids, 0]" />
+{{ format(...args) }}
+
+<!-- NG21.2: Arrow functions with expression body only -->
+{{ items.filter(i => i.active).length }}{% endraw %}
+```
+
+Angular 22: comments inside an element tag:
+
+```html
+<div
+  // why this div exists
+  /* block comment */
+  class="box"
+></div>
+```
+
+### Tagged Template Literals
+
+From Angular 20.
+
+```ts
+{% raw %}@Component({
+  template: `<p>{{ t`hello ${name}` }}</p>`,
+})
+export class GreetingComponent {
+  private translations: Record<string, string> = {
+    'hello {}': 'hallo {}',
+  };
+
+  t(strings: TemplateStringsArray, ...values: string[]): string {
+    const key = strings.join('{}');
+    const translated = this.translations[key] ?? key;
+    return translated.replace('{}', values[0]);
+  }
+}{% endraw %}
+```
+
+### Other
+
+- NG20: exponentiation: `{{ 2 ** 10 }}`
+- NG20: `void`: `(click)="void save()"`
+- NG22: `?.` returns `undefined` instead of `null`; `ng update` wraps existing usages in `$safeNavigationMigration(...)`
+
+See the [expression syntax docs](https://angular.dev/guide/templates/expression-syntax)
+for what's (still) not supported.
