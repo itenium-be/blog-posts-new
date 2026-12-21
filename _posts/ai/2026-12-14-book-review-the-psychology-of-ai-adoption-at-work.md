@@ -7,11 +7,11 @@ date: 2026-12-14
 desc: >
   Notes on Gleb Tsipursky's *The Psychology of AI Adoption at Work* (Georgetown University Press, September 2026), examining the human, managerial, and organisational hurdles behind workplace AI rollouts.
 bigimg:
-  url: psychology-ai-adoption-big.png
+  url: psychology-ai-adoption-big.webp
   origin: Midjourney
-  prompt: "sleek technical illustration depicting the human side of workplace AI adoption, showing office colleagues and software systems connected through subtle structured pathways, clean lines, editorial blog style, deep teal and warm amber palette"
+  prompt: "sleek technical illustration depicting the human side of workplace AI adoption, showing office colleagues and software systems connected through subtle structured pathways, clean lines, editorial blog style, deep teal and warm amber palette --ar 4:1"
 img:
-  url: psychology-ai-adoption-sm.png
+  url: psychology-ai-adoption-sm.webp
   origin: Midjourney
   prompt: "minimal vector illustration connecting human silhouettes and workflow nodes, representing trust and collaboration around workplace AI tools, modern engineering theme"
 interesting:
@@ -24,7 +24,7 @@ interesting:
   - url: https://knoco.com/the-psychology-of-ai-adoption-at-work/
     desc: "Knoco International Review from a Knowledge Management Perspective"
 categories: ai
-tags: [ai, organisational-change, software-engineering, management, workplace-culture]
+tags: [book-review, ai, organisational-change, software-engineering, management, workplace-culture]
 ---
 
 ## Introduction
@@ -40,11 +40,13 @@ Rather than debating model benchmarks, he draws on focus groups and interviews w
 ## Why Rollouts Stall Beyond the Tech
 
 In early chapters, Tsipursky pushes back on two habits common in enterprise rollouts: assuming that buying access leads to adoption, and expecting faster raw output to automatically create business value.
-He backs up his argument with survey numbers showcasing lower public trust in AI companies, higher workplace anxiety, and studies showing that plenty of enterprise pilots fail to move financial KPI because they never fit real work.
+He backs up his argument with survey numbers showcasing lower public trust in AI companies, higher workplace anxiety, and studies showing that plenty of enterprise pilots fail to move financial KPIs because they never fit real work.
 In practice, pushback rarely starts as simple stubbornness.
 Questioning an opaque model is hard when its suggestions clash with domain judgement, and high-profile slip-ups like invented legal citations or data leaks make people cautious.
 Hesitation looks even more rational once you account for the verification effort: spending twenty minutes checking and fixing shaky output is often worse than doing a straightforward task yourself.
 That is why Tsipursky argues for measuring accuracy, customer satisfaction, and what people do with saved time rather than counting licences, logins, or raw speed.
+
+<!--block1-->
 
 ## Middle Managers and Attitude Profiles
 
